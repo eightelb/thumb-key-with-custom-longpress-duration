@@ -349,9 +349,67 @@ val MIGRATION_28_29 =
 val MIGRATION_29_30 =
     object : Migration(29, 30) {
         override fun migrate(db: SupportSQLiteDatabase) {
-            if ("long_press_duration" !in db.appSettingsColumns()) {
+            val columns = db.appSettingsColumns()
+            if ("long_press_duration" !in columns) {
                 db.execSQL(
                     "ALTER TABLE AppSettings ADD COLUMN long_press_duration INTEGER NOT NULL DEFAULT $DEFAULT_LONG_PRESS_DURATION",
+                )
+            }
+            if ("keyboard_opacity" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN keyboard_opacity INTEGER NOT NULL DEFAULT $DEFAULT_KEYBOARD_OPACITY",
+                )
+            }
+            if ("floating_handle_position" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN floating_handle_position INTEGER NOT NULL DEFAULT $DEFAULT_FLOATING_HANDLE_POSITION",
+                )
+            }
+            if ("floating_x_fraction" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN floating_x_fraction REAL NOT NULL DEFAULT $DEFAULT_FLOATING_X_FRACTION",
+                )
+            }
+            if ("floating_y_fraction" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN floating_y_fraction REAL NOT NULL DEFAULT $DEFAULT_FLOATING_Y_FRACTION",
+                )
+            }
+        }
+    }
+
+val MIGRATION_30_31 =
+    object : Migration(30, 31) {
+        override fun migrate(db: SupportSQLiteDatabase) {
+            val columns = db.appSettingsColumns()
+            if ("keyboard_opacity" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN keyboard_opacity INTEGER NOT NULL DEFAULT $DEFAULT_KEYBOARD_OPACITY",
+                )
+            }
+            if ("floating_handle_position" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN floating_handle_position INTEGER NOT NULL DEFAULT $DEFAULT_FLOATING_HANDLE_POSITION",
+                )
+            }
+            if ("floating_x_fraction" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN floating_x_fraction REAL NOT NULL DEFAULT $DEFAULT_FLOATING_X_FRACTION",
+                )
+            }
+            if ("floating_y_fraction" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN floating_y_fraction REAL NOT NULL DEFAULT $DEFAULT_FLOATING_Y_FRACTION",
+                )
+            }
+            if ("key_animation_type" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN key_animation_type INTEGER NOT NULL DEFAULT $DEFAULT_KEY_ANIMATION_TYPE",
+                )
+            }
+            if ("swipe_trail_enabled" !in columns) {
+                db.execSQL(
+                    "ALTER TABLE AppSettings ADD COLUMN swipe_trail_enabled INTEGER NOT NULL DEFAULT $DEFAULT_SWIPE_TRAIL_ENABLED",
                 )
             }
         }
